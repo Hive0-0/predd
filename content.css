@@ -1,0 +1,76 @@
+:root {
+    --bg-color: #fdfcfb;
+    --text-color: #1a1a1a;
+    --accent-gray: #666;
+}
+
+body {
+    margin: 0;
+    font-family: 'Times New Roman', serif; 
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(253, 252, 251, 0.95);
+    z-index: 1000;
+}
+
+.burger-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.burger-line {
+    height: 1px;
+    width: 30px;
+    background-color: #000;
+}
+
+.logo {
+    font-size: 24px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #e8e4e1; 
+}
+
+.hero-title {
+    font-size: 72px;
+    font-style: italic;
+    font-weight: 300;
+    margin: 20px 0;
+}
+
+.btn-discover {
+    padding: 18px 45px;
+    border: 1px solid #000;
+    background: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.btn-discover:hover {
+    background: #000;
+    color: #fff;
+}

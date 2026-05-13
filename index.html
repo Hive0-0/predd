@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Nine | Premium Sleep</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Times New Roman', serif; 
+            background-color: #fdfcfb; 
+            color: #1a1a1a; 
+            line-height: 1.6;
+        }
+        header {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            padding: 0 50px; display: flex; justify-content: space-between;
+            align-items: center; z-index: 1000;
+            background: rgba(253, 252, 251, 0.9);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 24px; letter-spacing: 6px; text-transform: uppercase; }
+
+        /* BURGER */
+        .burger-container { display: flex; align-items: center; gap: 10px; cursor: pointer; z-index: 1200; }
+        .burger-icon { width: 25px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+        .line { width: 100%; height: 1px; background: #000; transition: 0.3s; }
+        .open .line-1 { transform: translateY(6px) rotate(45deg); }
+        .open .line-2 { opacity: 0; }
+        .open .line-3 { transform: translateY(-7px) rotate(-45deg); }
+
+        .side-nav {
+            position: fixed; top: 0; right: -400px; width: 350px; height: 100%;
+            background: #fff; box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; padding: 120px 50px;
+            transition: 0.4s ease; z-index: 1100;
+        }
+        .side-nav.active { right: 0; }
+        .nav-link { font-size: 24px; text-decoration: none; color: #1a1a1a; margin: 15px 0; font-style: italic; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.2); visibility: hidden; opacity: 0; transition: 0.3s; z-index: 1050; }
+        .overlay.active { visibility: visible; opacity: 1; }
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: #e8e4e1; padding: 0 20px;
+        }
+        .hero-title { font-size: 72px; font-weight: 300; margin-bottom: 30px; font-style: italic; }
+        
+        /* кнопка */
+        .btn-discover { 
+            padding: 18px 45px; 
+            border: 1px solid #000; 
+            background: transparent; 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            transition: 0.4s;
+        }
+        .btn-discover:hover { 
+            background: #000; 
+            color: #fff; 
+        }
+
+        /* COLLECTIONS */
+        .collections { padding: 100px 50px; text-align: center; }
+        .grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 50px; }
+        
+        /* Стили для ссылок-карточек */
+        .product-link {
+            text-decoration: none;
+            color: inherit;
+            flex: 1; 
+            min-width: 280px; 
+            max-width: 350px;
+            transition: opacity 0.3s;
+        }
+        .product-link:hover {
+            opacity: 0.8;
+        }
+        
+        .img-box { width: 100%; height: 400px; background: #f2f0ee; margin-bottom: 20px; }
+        .price { color: #888; font-size: 14px; margin-top: 5px; }
+
+        /* FOOTER */
+        footer {
+            background: #1a1a1a; color: #fff; padding: 80px 50px;
+            text-align: center; font-size: 12px; letter-spacing: 2px;
+        }
+        .footer-links { display: flex; justify-content: center; gap: 40px; margin-bottom: 30px; text-transform: uppercase; }
+        .footer-links a { color: #fff; text-decoration: none; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay"></div>
+
+    <header>
+        <div class="burger-container" id="burger">
+            <div class="burger-icon">
+                <div class="line line-1"></div>
+                <div class="line line-2"></div>
+                <div class="line line-3"></div>
+            </div>
+            <span style="font-size: 11px;">МЕНЮ</span>
+        </div>
+        <div class="logo">Cloud Nine</div>
+        <div style="font-size: 11px;">КОРЗИНА (0)</div>
+    </header>
+
+    <nav class="side-nav" id="sideNav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="catalog.html" class="nav-link">Коллекции</a>
+        <a href="about.html" class="nav-link">Наша история</a>
+        <a href="contact.html" class="nav-link">Контакты</a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <p style="text-transform: uppercase; letter-spacing: 4px; margin-bottom: 10px;">The Art of Sleep</p>
+            <h1 class="hero-title">Погрузитесь в облака</h1>
+            <a href="catalog.html"><button class="btn-discover">Исследовать коллекцию</button></a>
+        </section>
+
+        <section class="collections">
+            <h2 style="font-weight: 300; font-size: 32px;">Основные коллекции</h2>
+            <div class="grid">
+                <!-- Карточки -->
+                <a href="product.html" class="product-link">
+                    <div class="img-box"></div>
+                    <p style="font-style: italic;">Матрас "Aether"</p>
+                    <p class="price">от 85 000 ₽</p>
+                </a>
+                <a href="product.html" class="product-link">
+                    <div class="img-box"></div>
+                    <p style="font-style: italic;">Подушка "Nebula"</p>
+                    <p class="price">от 12 000 ₽</p>
+                </a>
+                <a href="product.html" class="product-link">
+                    <div class="img-box"></div>
+                    <p style="font-style: italic;">Одеяло "Cirrus"</p>
+                    <p class="price">от 25 000 ₽</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="mailto:hello@cloudnine.ru">@cloudnine.ru</a>
+            <a href="#">Доставка</a>
+            <a href="#">Гарантия</a>
+        </div>
+        <p>&copy; 2026 CLOUD NINE LUXURY SLEEP.</p>
+    </footer>
+
+    <script>
+        const burger = document.getElementById('burger');
+        const sideNav = document.getElementById('sideNav');
+        const overlay = document.getElementById('overlay');
+
+        function toggleMenu() {
+            burger.classList.toggle('open');
+            sideNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        burger.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+    </script>
+</body>
+</html>
